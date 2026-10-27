@@ -813,7 +813,14 @@ export const educationItems = [
     degree: "M.S. in Computer Science",
     gpa: "4.0/4.0",
     duration: "Sep 2025 – May 2027",
-    coursework: ["Human Computer Interaction", "Information Visualization", "Application Security"],
+    coursework: [
+      "Design and Analysis of Algorithms I",
+      "Software Engineering I",
+      "Computer Networking",
+      "Human Computer Interaction",
+      "Information Visualization",
+      "Application Security",
+    ],
     honors: [],
     certifications: [],
     transcriptLinks: [
