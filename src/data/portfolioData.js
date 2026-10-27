@@ -710,6 +710,20 @@ export const projects = [
 
 export const experienceItems = [
   {
+    role: "Frontend Developer Intern",
+    organization: "ConnexAI",
+    type: "Product Engineering Internship",
+    timeline: "May 2026 – Present",
+    summary:
+      "Contributed to the ConnexAI HealthPOD web platform, improving HCP profile completion through frontend implementation, form validation, and workflow reliability fixes.",
+    highlights: [
+      "Improved multi-step onboarding by preventing users from advancing while resume analysis or credential verification was pending.",
+      "Fixed education imports, added detailed address-validation feedback, and ensured consistent profile photo display.",
+      "Reduced perceived delays between onboarding steps by preloading the next view and replacing blank transitions with a clear loading indicator.",
+    ],
+    tags: ["Next.js", "React", "TypeScript", "UX quality"],
+  },
+  {
     role: "Independent Seller / Small Business Operator",
     organization: "Self-employed",
     type: "Independent Business",
