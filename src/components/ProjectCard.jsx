@@ -27,6 +27,7 @@ export default function ProjectCard({ project }) {
               gradient={project.gradient}
               accent={project.accent}
               image={project.cardImage ?? project.image}
+              imageVariant={project.imageVariant}
             />
           </div>
         </div>

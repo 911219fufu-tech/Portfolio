@@ -4,18 +4,21 @@ export default function ProjectVisual({
   gradient,
   accent,
   image,
+  imageVariant = "cover",
   className = "",
   showOverlay = true,
 }) {
   if (image) {
     return (
       <div
-        className={`relative h-full min-h-[250px] overflow-hidden rounded-[1.75rem] border border-stone-200/70 bg-stone-100 ${className}`}
+        className={`relative h-full ${imageVariant === "logo" && !showOverlay ? "min-h-0" : "min-h-[250px]"} overflow-hidden rounded-[1.75rem] border border-stone-200/70 ${imageVariant === "logo" ? "w-full min-w-0 bg-[#25263d]" : "bg-stone-100"} ${className}`}
       >
         <img
           src={image}
-          alt={`${title} project cover`}
-          className="h-full w-full object-cover object-top"
+          alt={`${title} ${imageVariant === "logo" ? "logo" : "project cover"}`}
+          className={imageVariant === "logo"
+            ? `absolute left-0 top-0 w-full object-contain px-5 ${showOverlay ? "h-[58%] pt-4" : "h-full py-5"}`
+            : "h-full w-full object-cover object-top"}
         />
         {showOverlay ? (
           <>

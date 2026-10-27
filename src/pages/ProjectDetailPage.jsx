@@ -171,6 +171,7 @@ export default function ProjectDetailPage() {
                   gradient={project.gradient}
                   accent={project.accent}
                   image={project.image}
+                  imageVariant={project.imageVariant}
                   className="aspect-[387/199] min-h-0"
                   showOverlay={false}
                 />
@@ -210,7 +211,7 @@ export default function ProjectDetailPage() {
               </div>
 
               <div className="section-card p-8 sm:p-10">
-                <SectionLabel>Technical Implementation</SectionLabel>
+                <SectionLabel>{project.implementationLabel ?? "Technical Implementation"}</SectionLabel>
                 <div className="mt-6 space-y-5">
                   {project.implementation.map((item, index) => (
                     <div

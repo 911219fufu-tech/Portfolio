@@ -12,6 +12,7 @@ import usPoliceCover from "../assets/projects/uspolice.png";
 import usPoliceDetail from "../assets/projects/uspolice-detail.png";
 import jfBrokerMapCover from "../assets/projects/jfbrokermap-cover.png";
 import jfBrokerMapDetail from "../assets/projects/jfbrokermap-detail.png";
+import roomieMatchLogo from "../assets/projects/roomiematch-logo.png";
 
 export const navItems = [
   { path: "/", label: "Home" },
@@ -228,6 +229,59 @@ export const beyondCodingTabs = [
 ];
 
 export const projects = [
+  {
+    slug: "roomiematch",
+    title: "RoomieMatch",
+    discipline: "Fullstack",
+    track: "Full-Stack Web Application | Team Project",
+    timeline: "Sep 2026 – Present",
+    cardMeta: "Team Project",
+    contextLabel: "Team Project",
+    contextBadges: ["Sep 2026 – Present"],
+    cardImage: roomieMatchLogo,
+    image: roomieMatchLogo,
+    imageVariant: "logo",
+    shortDescription:
+      "A team-built roommate discovery app. My contributions focus on profile browsing, housing preference filters, and a clearer search experience.",
+    detailDescription:
+      "A roommate discovery web application that helps users find potential roommates by location, budget, and pet preferences.",
+    overviewStatement:
+      "RoomieMatch brings account authentication, roommate profiles, and customizable search filters into one housing discovery workflow.",
+    overviewSupporting:
+      "This is an ongoing team project. My work focuses on roommate discovery and profile browsing (US-07), search filters (US-12), and usability improvements across search and homepage navigation.",
+    tech: ["Python", "Django", "PostgreSQL", "HTML", "CSS", "JavaScript", "Django Templates", "Git/GitHub"],
+    features: [
+      "Account authentication as part of the team's application.",
+      "Roommate discovery and profile browsing.",
+      "Search filters for location, budget, and pet preferences.",
+      "Empty-state feedback and a clear-filter action to help users refine searches.",
+    ],
+    implementationLabel: "My Contributions",
+    implementation: [
+      {
+        title: "Roommate discovery · US-07",
+        body: "Implemented roommate discovery and profile browsing to help users explore potential roommates.",
+      },
+      {
+        title: "Search filters · US-12",
+        body: "Developed filters for location, budget, and pet preferences, with empty-state handling and a clear-filter action.",
+      },
+      {
+        title: "Homepage usability",
+        body: "Improved homepage navigation and calls to action to make the discovery workflow easier to find and use.",
+      },
+      {
+        title: "Team collaboration",
+        body: "Collaborated through GitHub pull requests, code reviews, and iterative UI improvements.",
+      },
+    ],
+    reflectionLead:
+      "My work connects roommate search functionality with clear feedback and navigation.",
+    reflectionSupporting:
+      "Pull requests, code reviews, and iterative UI improvements are part of how I contribute these changes within the team's shared codebase.",
+    reflectionTags: ["Search usability", "Django development", "Team collaboration"],
+    githubUrl: "https://github.com/kimberlytsang/RoomieMatch",
+  },
   {
     slug: "broker-map",
     title: "JF BrokerMap",
