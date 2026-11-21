@@ -172,16 +172,22 @@ export default function ProjectDetailPage() {
                   accent={project.accent}
                   image={project.image}
                   imageVariant={project.imageVariant}
-                  className="aspect-[387/199] min-h-0"
+                  imageAlt={project.imageAlt}
+                  className={project.imageVariant === "contain" ? "min-h-0" : "aspect-[387/199] min-h-0"}
                   showOverlay={false}
                 />
               </div>
+              {project.imageCaption ? (
+                <p className="mt-3 text-sm leading-6 text-stone-500">
+                  {project.imageCaption}
+                </p>
+              ) : null}
             </div>
           </header>
 
           <section className="border-t border-stone-200/70 pt-16 sm:pt-20">
             <div className="max-w-3xl">
-              <SectionLabel>Overview</SectionLabel>
+              <SectionLabel>{project.overviewLabel ?? "Overview"}</SectionLabel>
               <p className="mt-5 text-2xl font-medium leading-[1.7] tracking-tight text-charcoal sm:text-[1.9rem]">
                 {overviewStatement}
               </p>
@@ -194,7 +200,7 @@ export default function ProjectDetailPage() {
           <section className="border-t border-stone-200/70 pt-16 sm:pt-20">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
               <div className="section-card p-8 sm:p-10">
-                <SectionLabel>Key Features</SectionLabel>
+                <SectionLabel>{project.featuresLabel ?? "Key Features"}</SectionLabel>
                 <ul className="mt-6 space-y-4">
                   {project.features.map((feature, index) => (
                     <li
@@ -233,7 +239,7 @@ export default function ProjectDetailPage() {
 
           <section className="border-t border-stone-200/70 pt-16 sm:pt-20">
             <div className="section-card overflow-hidden p-8 sm:p-10">
-              <SectionLabel>Reflection</SectionLabel>
+              <SectionLabel>{project.reflectionLabel ?? "Reflection"}</SectionLabel>
               <div className="mt-6 max-w-3xl">
                 <p className="text-xl font-medium leading-9 tracking-tight text-charcoal sm:text-[1.55rem]">
                   {reflectionLead}

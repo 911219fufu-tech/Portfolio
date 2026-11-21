@@ -5,20 +5,27 @@ export default function ProjectVisual({
   accent,
   image,
   imageVariant = "cover",
+  imageBackground,
+  imageAlt,
   className = "",
   showOverlay = true,
 }) {
+  const isContained = imageVariant === "logo" || imageVariant === "contain";
+
   if (image) {
     return (
       <div
-        className={`relative h-full ${imageVariant === "logo" && !showOverlay ? "min-h-0" : "min-h-[250px]"} overflow-hidden rounded-[1.75rem] border border-stone-200/70 ${imageVariant === "logo" ? "w-full min-w-0 bg-[#25263d]" : "bg-stone-100"} ${className}`}
+        className={`relative ${imageVariant === "contain" ? "h-auto" : "h-full"} ${isContained && !showOverlay ? "min-h-0" : "min-h-[250px]"} overflow-hidden rounded-[1.75rem] ${imageVariant === "contain" ? "" : "border border-stone-200/70"} ${isContained ? "w-full min-w-0" : ""} ${imageVariant === "logo" ? "bg-[#25263d]" : "bg-stone-100"} ${className}`}
+        style={imageBackground ? { backgroundColor: imageBackground } : undefined}
       >
         <img
           src={image}
-          alt={`${title} ${imageVariant === "logo" ? "logo" : "project cover"}`}
+          alt={imageAlt ?? `${title} ${imageVariant === "logo" ? "logo" : "project cover"}`}
           className={imageVariant === "logo"
             ? `absolute left-0 top-0 w-full object-contain px-5 ${showOverlay ? "h-[58%] pt-4" : "h-full py-5"}`
-            : "h-full w-full object-cover object-top"}
+            : imageVariant === "contain"
+              ? "block h-auto w-full"
+              : "h-full w-full object-cover object-top"}
         />
         {showOverlay ? (
           <>

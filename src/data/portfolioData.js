@@ -13,6 +13,8 @@ import usPoliceDetail from "../assets/projects/uspolice-detail.png";
 import jfBrokerMapCover from "../assets/projects/jfbrokermap-cover.png";
 import jfBrokerMapDetail from "../assets/projects/jfbrokermap-detail.png";
 import roomieMatchLogo from "../assets/projects/roomiematch-logo.png";
+import applynoraLogo from "../assets/projects/applynora-logo.png";
+import applynoraHome from "../assets/projects/applynora-home.png";
 
 export const navItems = [
   { path: "/", label: "Home" },
@@ -229,6 +231,71 @@ export const beyondCodingTabs = [
 ];
 
 export const projects = [
+  {
+    slug: "applynora",
+    title: "Applynora",
+    subtitle: "A job search workspace for CS students.",
+    discipline: "Fullstack",
+    track: "Full-Stack Web Application",
+    cardMeta: "In Development",
+    contextLabel: "In Development",
+    cardImage: applynoraLogo,
+    cardImageVariant: "logo",
+    cardImageBackground: "#ffffff",
+    image: applynoraHome,
+    imageVariant: "contain",
+    imageAlt: "Applynora landing page with the headline Your next chapter, in focus.",
+    imageCaption: "Landing page — current development preview.",
+    shortDescription:
+      "Applynora helps computer science students discover internship and new-grad opportunities, organize their job search, and manage resumes in one place. Built from my own experience navigating the student job market, it brings together automatically synced company job listings, personalized search filters, and private resume storage.",
+    detailDescription: "A job search workspace for CS students.",
+    overviewLabel: "The Problem",
+    overviewStatement:
+      "Finding early-career opportunities often means switching between job boards, company career pages, and scattered documents. I wanted a central workspace that makes this process easier for students, starting with reliable job discovery and resume management.",
+    overviewSupporting:
+      "I am building Applynora for myself and other computer science students seeking U.S. internships and new-grad roles. The current focus is company-sourced job discovery and private resume management, with additional workflows planned as development continues.",
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Redis", "BullMQ"],
+    tools: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Redis", "BullMQ", "Better Auth", "S3-compatible Storage", "Docker", "Playwright"],
+    featuresLabel: "What I Built",
+    features: [
+      "Account registration, email/password login, and session management.",
+      "Student profiles and job preferences.",
+      "Automated job ingestion from company career boards powered by Greenhouse, Lever, and Ashby.",
+      "Daily sync scheduling, duplicate prevention, and source health tracking.",
+      "Job search, filtering, detail pages, and saved or hidden listings.",
+      "Private PDF resume uploads with owner-only downloads and deletion.",
+    ],
+    implementationLabel: "Engineering Highlights",
+    implementation: [
+      {
+        title: "Application and worker architecture",
+        body: "Built a TypeScript monorepo with a Next.js frontend and a separate background worker.",
+      },
+      {
+        title: "Persistent data modeling",
+        body: "Used PostgreSQL and Prisma to persist user data, job listings, and resume metadata.",
+      },
+      {
+        title: "Reliable background synchronization",
+        body: "Used Redis and BullMQ for scheduled job synchronization and retryable background tasks.",
+      },
+      {
+        title: "Private file storage",
+        body: "Implemented S3-compatible file storage with ownership checks and cleanup recovery.",
+      },
+      {
+        title: "Core flow validation",
+        body: "Validated core flows with unit, integration, and Playwright end-to-end tests.",
+      },
+    ],
+    reflectionLabel: "What’s Next",
+    reflectionLead:
+      "Planned: resume text extraction and editing, AI-assisted resume tailoring and job matching, an application tracking board, and automated reminders.",
+    reflectionSupporting:
+      "These capabilities are future work and are not part of the current implementation.",
+    reflectionTags: [],
+    actionButtons: [],
+  },
   {
     slug: "roomiematch",
     title: "RoomieMatch",

@@ -27,7 +27,8 @@ export default function ProjectCard({ project }) {
               gradient={project.gradient}
               accent={project.accent}
               image={project.cardImage ?? project.image}
-              imageVariant={project.imageVariant}
+              imageVariant={project.cardImageVariant ?? project.imageVariant}
+              imageBackground={project.cardImageBackground}
             />
           </div>
         </div>
@@ -41,6 +42,12 @@ export default function ProjectCard({ project }) {
               {cardMeta}
             </span>
           </div>
+
+          {project.subtitle ? (
+            <p className="mt-4 text-base font-semibold leading-7 text-charcoal">
+              {project.subtitle}
+            </p>
+          ) : null}
 
           <p className="mt-4 text-base leading-7 text-stone-600">
             {project.shortDescription}
