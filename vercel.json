@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/(about|projects|experience|education|skills|contact)", "destination": "/index.html" },
+    { "source": "/project/:id", "destination": "/index.html" }
+  ]
+}
