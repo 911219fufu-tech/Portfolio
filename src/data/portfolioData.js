@@ -947,7 +947,7 @@ export const experienceItems = [
     role: "Frontend Developer Intern",
     organization: "ConnexAI",
     type: "Product Engineering Internship",
-    timeline: "May 2026 – Present",
+    timeline: "May 2026 – Dec 2026",
     summary:
       "Contributed to the ConnexAI HealthPOD web platform, improving HCP profile completion through frontend implementation, form validation, and workflow reliability fixes.",
     highlights: [
@@ -975,7 +975,7 @@ export const experienceItems = [
     role: "Real Estate Leasing",
     organization: "Residential Leasing",
     type: "Client-facing Experience",
-    timeline: "Present",
+    timeline: "May 2026 – Present",
     summary:
       "Work within fast-moving leasing workflows that require organizing fragmented property information, comparing options quickly, and communicating clearly with clients.",
     highlights: [
