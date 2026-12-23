@@ -29,6 +29,7 @@ export default function ProjectCard({ project }) {
               image={project.cardImage ?? project.image}
               imageVariant={project.cardImageVariant ?? project.imageVariant}
               imageBackground={project.cardImageBackground}
+              logoCrop={project.cardLogoCrop}
             />
           </div>
         </div>

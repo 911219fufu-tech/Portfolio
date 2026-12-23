@@ -6,6 +6,7 @@ export default function ProjectVisual({
   image,
   imageVariant = "cover",
   imageBackground,
+  logoCrop,
   imageAlt,
   className = "",
   showOverlay = true,
@@ -13,20 +14,32 @@ export default function ProjectVisual({
   const isContained = imageVariant === "logo" || imageVariant === "contain";
 
   if (image) {
+    const logoClass = `absolute left-0 top-0 w-full object-contain px-5 ${showOverlay ? "h-[58%] pt-4" : "h-full py-5"}`;
     return (
       <div
         className={`relative ${imageVariant === "contain" ? "h-auto" : "h-full"} ${isContained && !showOverlay ? "min-h-0" : "min-h-[250px]"} overflow-hidden rounded-[1.75rem] ${imageVariant === "contain" ? "" : "border border-stone-200/70"} ${isContained ? "w-full min-w-0" : ""} ${imageVariant === "logo" ? "bg-[#25263d]" : "bg-stone-100"} ${className}`}
         style={imageBackground ? { backgroundColor: imageBackground } : undefined}
       >
-        <img
-          src={image}
-          alt={imageAlt ?? `${title} ${imageVariant === "logo" ? "logo" : "project cover"}`}
-          className={imageVariant === "logo"
-            ? `absolute left-0 top-0 w-full object-contain px-5 ${showOverlay ? "h-[58%] pt-4" : "h-full py-5"}`
-            : imageVariant === "contain"
-              ? "block h-auto w-full"
-              : "h-full w-full object-cover object-top"}
-        />
+        {logoCrop ? (
+          <svg
+            viewBox={logoCrop.viewBox}
+            role="img"
+            aria-label={`${title} logo`}
+            className={logoClass}
+          >
+            <image href={image} width={logoCrop.width} height={logoCrop.height} />
+          </svg>
+        ) : (
+          <img
+            src={image}
+            alt={imageAlt ?? `${title} ${imageVariant === "logo" ? "logo" : "project cover"}`}
+            className={imageVariant === "logo"
+              ? logoClass
+              : imageVariant === "contain"
+                ? "block h-auto w-full"
+                : "h-full w-full object-cover object-top"}
+          />
+        )}
         {showOverlay ? (
           <>
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(46,46,46,0.06)_0%,rgba(46,46,46,0.18)_48%,rgba(46,46,46,0.68)_100%)]" />

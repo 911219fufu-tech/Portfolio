@@ -466,6 +466,9 @@ export const projects = [
     track: "Product / Internal Tools",
     timeline: "Apr. 2026 - Present",
     cardImage: jfBrokerMapCover,
+    cardImageVariant: "logo",
+    cardImageBackground: "#ffffff",
+    cardLogoCrop: { width: 798, height: 798, viewBox: "155 81 512 284" },
     image: jfBrokerMapDetail,
     shortDescription:
       "A map-based workflow dashboard that helps leasing agents manage properties, pricing, and fragmented information in one unified interface.",
