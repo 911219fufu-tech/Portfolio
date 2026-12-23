@@ -15,6 +15,8 @@ import jfBrokerMapDetail from "../assets/projects/jfbrokermap-detail.png";
 import roomieMatchLogo from "../assets/projects/roomiematch-logo.png";
 import applynoraLogo from "../assets/projects/applynora-logo.png";
 import applynoraHome from "../assets/projects/applynora-home.png";
+import mailnoraLogo from "../assets/projects/mailnora-logo.png";
+import mailnoraHome from "../assets/projects/mailnora-home.png";
 
 export const navItems = [
   { path: "/", label: "Home" },
@@ -231,6 +233,102 @@ export const beyondCodingTabs = [
 ];
 
 export const projects = [
+  {
+    slug: "mailnora",
+    title: "Mailnora",
+    subtitle: "Intelligent Email Management & Inbox Automation Platform",
+    discipline: "Fullstack",
+    track: "Full-Stack Web Application",
+    cardMeta: "Live Demo — Private Beta",
+    contextLabel: "Live Demo — Private Beta",
+    contextBadges: ["Dec 2026"],
+    cardImage: mailnoraLogo,
+    cardImageVariant: "logo",
+    cardImageBackground: "#ffffff",
+    image: mailnoraHome,
+    imageVariant: "contain",
+    imageAlt: "Mailnora landing page with the headline A cleaner inbox. A smarter assistant.",
+    imageCaption: "Landing page — live interactive demo and private beta access.",
+    shortDescription:
+      "A full-stack Gmail management platform featuring personalized email classification, smart bulk cleanup, automated organization, and digital wallets for travel bookings, tickets, and receipts.",
+    detailDescription: "Intelligent Email Management & Inbox Automation Platform",
+    metaDescription:
+      "Explore Mailnora, Joyce Fu’s full-stack Gmail organizer. Try bulk cleanup, personalized inbox rules, and digital wallets with sample emails, no sign-in required.",
+    overviewStatement:
+      "Mailnora helps Gmail users clear inbox clutter while protecting important messages and keeping travel plans, tickets, and receipts easy to find.",
+    overviewSupporting:
+      "The platform combines personalized cleanup recommendations, bulk actions, automation rules, and digital wallets. It supports English and Traditional Chinese, with light and dark modes. Visitors can try the interactive demo with sample emails without connecting a Gmail account.",
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Gmail API", "Google OAuth 2.0"],
+    tools: [
+      "Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Gmail API",
+      "Google OAuth 2.0", "Auth.js", "Neon", "Vercel", "Docker", "Vitest", "Playwright",
+    ],
+    features: [
+      "Connect Gmail through Google OAuth 2.0 and sync messages with the Gmail API.",
+      "Automatically classify important messages, promotions, and potential cleanup candidates.",
+      "Personalize recommendations through feedback, sender preferences, and past cleanup decisions.",
+      "Filter messages, group them by sender, preview bulk changes, and undo cleanup actions.",
+      "Keep flight confirmations, hotel reservations, event tickets, receipts, and subscriptions in dedicated digital wallets.",
+      "Create custom rules to organize incoming mail and schedule recurring cleanups.",
+      "Find newsletters and review unsubscribe options in the Unsubscribe Center.",
+      "Explore a sample inbox without signing in, or request private beta access to connect a personal Gmail account.",
+    ],
+    implementationLabel: "Technical Highlights",
+    implementation: [
+      {
+        title: "Gmail synchronization",
+        body: "I integrated Google OAuth 2.0 and the Gmail API for mailbox scans, label changes, and reversible cleanup. Incremental syncs and resumable scans avoid fetching the same messages repeatedly.",
+      },
+      {
+        title: "Personalized classification",
+        body: "I built a rule-based classifier that evaluates message metadata, keywords, and sender information. Feedback and sender preferences help prevent important mail from being flagged for cleanup.",
+      },
+      {
+        title: "Batch processing",
+        body: "I split large scans into batches, ran requests concurrently, and tracked progress. I tested the workflow with 10,000 synthetic emails.",
+      },
+      {
+        title: "Data extraction and digital wallets",
+        body: "I extracted reservations, event dates, receipts, and subscription details from emails. Each entry links back to its source so users can check and correct event details.",
+      },
+      {
+        title: "Background jobs and automation",
+        body: "I built database-backed jobs with scheduling, retries, and concurrency controls for recurring inbox organization and cleanup.",
+      },
+      {
+        title: "Authentication and privacy",
+        body: "I encrypted stored OAuth tokens, managed sessions, and isolated data by account. Protection rules, explicit confirmation, and recovery options guard against accidental removal.",
+      },
+      {
+        title: "Database architecture and deployment",
+        body: "I modeled email metadata, preferences, cleanup history, rules, and beta applications with Prisma. I deployed Mailnora on Vercel with a dedicated Neon PostgreSQL database.",
+      },
+      {
+        title: "Automated testing",
+        body: "I used Vitest, Playwright, and isolated PostgreSQL databases to test classification, authentication, cleanup, account isolation, and beta access across unit, integration, and end-to-end tests.",
+      },
+      {
+        title: "Demo and private beta access",
+        body: "I separated the public demo’s synthetic inbox from Gmail integration. Only users approved through manual beta review can connect a Gmail account.",
+      },
+    ],
+    reflectionLabel: "The Problem",
+    reflectionLead:
+      "I wanted to clear thousands of emails without losing a flight confirmation, a receipt, or an important personal message.",
+    reflectionSupporting:
+      "Promotions and newsletters buried the messages I needed. Reviewing mail one conversation at a time took too long, and finding a past purchase meant searching all over again. I built Mailnora so I could preview cleanup decisions in bulk and find reservations and purchases in dedicated wallets.",
+    reflectionTags: [],
+    actionButtons: [
+      { label: "Interactive Demo", href: "https://mailnora.vercel.app/demo", variant: "primary" },
+      { label: "Live Website", href: "https://mailnora.vercel.app/", variant: "secondary" },
+      { label: "Request Beta Access", href: "https://mailnora.vercel.app/beta", variant: "secondary" },
+      {
+        label: "GitHub (access required)",
+        href: "https://github.com/911219fufu-tech/Mailnora",
+        variant: "secondary",
+      },
+    ],
+  },
   {
     slug: "applynora",
     title: "Applynora",

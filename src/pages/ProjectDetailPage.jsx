@@ -20,6 +20,21 @@ export default function ProjectDetailPage() {
     window.scrollTo(0, 0);
   }, []);
 
+  useEffect(() => {
+    if (!project?.metaDescription) return;
+
+    const description = document.querySelector('meta[name="description"]');
+    const previousTitle = document.title;
+    const previousDescription = description?.content;
+    document.title = `${project.title} | Joyce Fu`;
+    if (description) description.content = project.metaDescription;
+
+    return () => {
+      document.title = previousTitle;
+      if (description) description.content = previousDescription;
+    };
+  }, [project]);
+
   if (!project) {
     return (
       <main className="pb-24 pt-12">
