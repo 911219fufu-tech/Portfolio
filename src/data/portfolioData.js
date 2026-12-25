@@ -17,7 +17,7 @@ import applynoraLogo from "../assets/projects/applynora-logo.png";
 import applynoraHome from "../assets/projects/applynora-home.png";
 import mailnoraLogo from "../assets/projects/mailnora-logo.png";
 import mailnoraHome from "../assets/projects/mailnora-home.png";
-import pikoBentoCover from "../assets/projects/pikobento-cover.jpg";
+import pikoBentoLogo from "../assets/projects/pikobento-logo.png";
 import pikoBentoHome from "../assets/projects/pikobento-home.jpg";
 import pikoBentoContrast from "../assets/projects/pikobento-contrast.jpg";
 
@@ -417,10 +417,9 @@ export const projects = [
     track: "Client-Side Processing",
     cardMeta: "Live — Actively Maintained",
     contextLabel: "Live — Actively Maintained",
-    cardImage: pikoBentoCover,
+    cardImage: pikoBentoLogo,
     cardImageVariant: "logo",
-    cardImageBackground: "#f7f7f5",
-    cardImageAlt: "PikoBento homepage search and file drop zone",
+    cardImageBackground: "#ffffff",
     image: pikoBentoHome,
     imageVariant: "contain",
     imageAlt: "PikoBento homepage with tool search, a file drop zone, and tool categories.",
