@@ -17,6 +17,9 @@ import applynoraLogo from "../assets/projects/applynora-logo.png";
 import applynoraHome from "../assets/projects/applynora-home.png";
 import mailnoraLogo from "../assets/projects/mailnora-logo.png";
 import mailnoraHome from "../assets/projects/mailnora-home.png";
+import pikoBentoCover from "../assets/projects/pikobento-cover.jpg";
+import pikoBentoHome from "../assets/projects/pikobento-home.jpg";
+import pikoBentoContrast from "../assets/projects/pikobento-contrast.jpg";
 
 export const navItems = [
   { path: "/", label: "Home" },
@@ -404,6 +407,93 @@ export const projects = [
         href: "https://github.com/911219fufu-tech/Applynora",
         variant: "primary",
       },
+    ],
+  },
+  {
+    slug: "pikobento",
+    title: "PikoBento",
+    subtitle: "Privacy-First, All-in-One Digital Toolbox",
+    discipline: "Frontend",
+    track: "Client-Side Processing",
+    cardMeta: "Live — Actively Maintained",
+    contextLabel: "Live — Actively Maintained",
+    cardImage: pikoBentoCover,
+    cardImageVariant: "logo",
+    cardImageBackground: "#f7f7f5",
+    cardImageAlt: "PikoBento homepage search and file drop zone",
+    image: pikoBentoHome,
+    imageVariant: "contain",
+    imageAlt: "PikoBento homepage with tool search, a file drop zone, and tool categories.",
+    imageCaption: "Search by task or drop a file to find compatible tools.",
+    featurePreview: {
+      image: pikoBentoContrast,
+      alt: "Color Contrast Checker showing an 8.1 to 1 contrast ratio for dark purple text on lavender.",
+      caption: "The contrast checker previews the selected colors and checks WCAG AA and AAA criteria for two text sizes.",
+    },
+    shortDescription:
+      "A privacy-first digital toolbox featuring 81 browser-based tools for PDF editing, image processing, OCR, and file conversion, powered by Web Workers and WebAssembly for secure, client-side processing.",
+    metaDescription:
+      "How I built PikoBento, a collection of 81 browser-based tools that process files locally with Web Workers and WebAssembly.",
+    detailDescription: "Privacy-First, All-in-One Digital Toolbox",
+    overviewStatement:
+      "PikoBento is a privacy-first digital toolbox that brings 81 tools across 11 categories into a single web application. It simplifies everyday digital tasks, including PDF editing, image processing, optical character recognition (OCR), document conversion, and developer utilities.",
+    overviewSupporting:
+      "Designed to eliminate the need for multiple third-party websites, PikoBento processes files directly in the browser without requiring account registration or server-side file uploads. The platform supports English, Traditional Chinese, and Simplified Chinese, providing an accessible and seamless experience across desktop and mobile devices.",
+    tech: ["Next.js", "TypeScript", "Web Workers", "WebAssembly", "Tesseract.js"],
+    tools: [
+      "Next.js", "React", "TypeScript", "Tailwind CSS", "Web Workers", "WebAssembly",
+      "Tesseract.js", "PDF.js", "pdf-lib", "Fuse.js", "Zustand", "IndexedDB",
+      "Vitest", "Playwright", "GitHub Actions", "Vercel",
+    ],
+    features: [
+      "Browse 81 tools across 11 categories or describe a task in everyday language. Search recognizes synonyms and tolerates typos in all three languages.",
+      "Drag and drop files to see recommended tools for each file type.",
+      "Merge, compress, split, encrypt, or watermark PDFs and rearrange individual pages.",
+      "Compress and resize images, convert formats, and remove white backgrounds.",
+      "Extract English, Traditional Chinese, and Simplified Chinese text from images with in-browser OCR.",
+      "Send a result directly to another compatible tool without downloading and reopening the file.",
+      "Return to favorite tools and recent activity with preferences saved on the device.",
+      "Use keyboard navigation and dark mode in layouts that adapt to desktop and mobile screens.",
+    ],
+    implementationLabel: "Technical Highlights",
+    implementation: [
+      {
+        title: "Shared tool registry",
+        body: "I centralized metadata, routes, translations, and availability in one registry so navigation and search stay consistent across all 81 tools.",
+      },
+      {
+        title: "Responsive file processing",
+        body: "I moved intensive work off the main thread with Web Workers and used WebAssembly for local computation. The interface stays responsive while files are processed.",
+      },
+      {
+        title: "On-demand OCR and PDF processing",
+        body: "I load Tesseract.js only when needed and cache language models locally for repeat use. I use pdf-lib to edit PDFs and PDF.js to render page previews.",
+      },
+      {
+        title: "Private file transfers",
+        body: "I pass files between compatible tools in memory so intermediate results stay in the browser throughout a multi-step task.",
+      },
+      {
+        title: "Multilingual search",
+        body: "I combined Fuse.js fuzzy matching with keyword aliases and intent-based search to interpret requests locally without external AI APIs.",
+      },
+      {
+        title: "Search visibility and deployment",
+        body: "I statically generated tool pages with localized metadata, structured data, canonical URLs, and multilingual sitemaps. I deployed the app on Vercel with security headers and web analytics.",
+      },
+      {
+        title: "Automated testing",
+        body: "GitHub Actions runs 203 unit tests with Vitest and 63 end-to-end tests with Playwright.",
+      },
+    ],
+    reflectionLabel: "The Problem",
+    reflectionLead:
+      "Even a simple task like resizing and compressing a photo can mean uploading a private file to multiple websites.",
+    reflectionSupporting:
+      "I designed PikoBento so someone can drop in an image, resize it, pass the result to the compressor, and save just the final file. The original and intermediate files stay on the device.",
+    reflectionTags: [],
+    actionButtons: [
+      { label: "Live Demo", href: "https://pikobento.vercel.app/", variant: "primary" },
     ],
   },
   {

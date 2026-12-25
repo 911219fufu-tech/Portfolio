@@ -229,6 +229,20 @@ export default function ProjectDetailPage() {
                     </li>
                   ))}
                 </ul>
+                {project.featurePreview ? (
+                  <figure className="mt-8">
+                    <ProjectVisual
+                      image={project.featurePreview.image}
+                      imageAlt={project.featurePreview.alt}
+                      imageVariant="contain"
+                      className="shadow-[0_18px_50px_rgba(46,46,46,0.08)]"
+                      showOverlay={false}
+                    />
+                    <figcaption className="mt-3 text-sm leading-6 text-stone-500">
+                      {project.featurePreview.caption}
+                    </figcaption>
+                  </figure>
+                ) : null}
               </div>
 
               <div className="section-card p-8 sm:p-10">

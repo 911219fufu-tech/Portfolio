@@ -27,6 +27,7 @@ export default function ProjectCard({ project }) {
               gradient={project.gradient}
               accent={project.accent}
               image={project.cardImage ?? project.image}
+              imageAlt={project.cardImageAlt}
               imageVariant={project.cardImageVariant ?? project.imageVariant}
               imageBackground={project.cardImageBackground}
               logoCrop={project.cardLogoCrop}
