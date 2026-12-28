@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 696 268" fill="#1b1920">
+  <title>PikoBento</title>
+  <svg x="23" y="70" width="128" height="128" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="5" width="122" height="118" rx="30"/>
+    <rect x="6" y="8" width="116" height="109" rx="27" fill="#fffdf7" stroke="#1b1920" stroke-width="6"/>
+    <path fill="#b99afa" d="M33 16H54Q68 16 68 30V95Q68 109 54 109H33A19 19 0 0 1 14 90V35A19 19 0 0 1 33 16Z"/>
+    <path fill="#ffd363" d="M74 30Q74 16 88 16H95A19 19 0 0 1 114 35V45.5Q114 59.5 100 59.5H88Q74 59.5 74 45.5Z"/>
+    <path fill="#80e0ba" d="M74 79.5Q74 65.5 88 65.5H100Q114 65.5 114 79.5V90A19 19 0 0 1 95 109H88Q74 109 74 95Z"/>
+    <g transform="translate(46.2 44) rotate(21) scale(1)"><path fill-rule="evenodd" d="M-8-15.2C-6.8-15.8-6-15.2-6-14V-3.5L0 .2L6-3.5V-14C6-15.2 6.8-15.8 8-15.2C20-9 20 8.2 8.2 14.6Q6.7 15.4 6.8 18L8.8 45A8.85 8.85 0 1 1-8.8 45L-6.8 18Q-6.7 15.4-8.2 14.6C-20 8.2-20-9-8-15.2Z M-3.6 46a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0" /></g>
+    <path transform="translate(94 37.8) scale(0.9)" d="M-1.5-13.4Q0-18 1.5-13.4C3.3-6.5 6.5-3.3 13.4-1.5Q18 0 13.4 1.5C6.5 3.3 3.3 6.5 1.5 13.4Q0 18-1.5 13.4C-3.3 6.5-6.5 3.3-13.4 1.5Q-18 0-13.4-1.5C-6.5-3.3-3.3-6.5-1.5-13.4Z"/>
+    <g transform="translate(94 87)"><path d="M-10.5-6h21m-21 12h21" stroke="#1b1920" stroke-width="4.5"/><circle cx="-4" cy="-6" r="4.55"/><circle cx="4" cy="6" r="4.55"/></g>
+  </svg>
+  <text x="178" y="171" font-family="Arial, Helvetica, sans-serif" font-size="111" font-weight="700" letter-spacing="-7" textLength="494" lengthAdjust="spacingAndGlyphs">PikoBento</text>
+</svg>

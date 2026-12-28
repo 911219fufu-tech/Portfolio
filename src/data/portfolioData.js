@@ -17,9 +17,11 @@ import applynoraLogo from "../assets/projects/applynora-logo.png";
 import applynoraHome from "../assets/projects/applynora-home.png";
 import mailnoraLogo from "../assets/projects/mailnora-logo.png";
 import mailnoraHome from "../assets/projects/mailnora-home.png";
-import pikoBentoLogo from "../assets/projects/pikobento-logo.png";
+import pikoBentoLogo from "../assets/projects/pikobento-logo.svg";
 import pikoBentoHome from "../assets/projects/pikobento-home.jpg";
-import pikoBentoContrast from "../assets/projects/pikobento-contrast.jpg";
+import pikoBentoSmart from "../assets/projects/pikobento-smart.jpg";
+import pikoBentoEditor from "../assets/projects/pikobento-editor.jpg";
+import pikoBentoWorkspace from "../assets/projects/pikobento-workspace.jpg";
 
 export const navItems = [
   { path: "/", label: "Home" },
@@ -237,6 +239,196 @@ export const beyondCodingTabs = [
 
 export const projects = [
   {
+    slug: "applynora",
+    title: "Applynora",
+    subtitle: "AI-Powered Job Search & Application Management Platform",
+    discipline: "Fullstack",
+    track: "Full-Stack Web Application",
+    cardMeta: "In Development — Deployment in Progress",
+    contextLabel: "In Development — Deployment in Progress",
+    cardImage: applynoraLogo,
+    cardImageVariant: "logo",
+    cardImageBackground: "#ffffff",
+    image: applynoraHome,
+    imageVariant: "contain",
+    imageAlt: "Applynora landing page with the headline Your next chapter, in focus.",
+    imageCaption: "Landing page — current development preview.",
+    shortDescription:
+      "An AI-powered job search platform for CS students featuring automated job aggregation, intelligent resume matching, bilingual resume tailoring, and application tracking.",
+    detailDescription: "AI-Powered Job Search & Application Management Platform",
+    overviewStatement:
+      "Applynora is a full-stack job search platform designed for computer science students seeking internships and new graduate opportunities.",
+    overviewSupporting:
+      "It brings job discovery, AI-powered resume matching, resume tailoring, and application tracking into one centralized workspace. The platform supports English and Traditional Chinese, helping students manage their job search more efficiently across the US and Taiwan.",
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "Redis", "BullMQ", "Google Gemini API"],
+    tools: [
+      "Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Redis", "BullMQ",
+      "Google Gemini API", "Better Auth", "S3-compatible Storage", "Docker",
+      "GitHub Actions", "Vitest", "Playwright",
+    ],
+    features: [
+      "Search jobs automatically collected from 10 company career boards through Greenhouse, Lever, and Ashby.",
+      "Compare a resume with a job description and get personalized suggestions from Google Gemini.",
+      "Extract text from a PDF resume, edit it in English or Traditional Chinese, manage versions, and export a tailored PDF.",
+      "Track applications, interviews, and offers on an interactive Kanban board.",
+      "Stay on top of follow-ups with automated reminders, notifications, and email digests.",
+      "Sign in with Google OAuth and keep resumes private with owner-only access.",
+    ],
+    implementationLabel: "Technical Highlights",
+    implementation: [
+      {
+        title: "Web and worker services",
+        body: "I separated the Next.js web app and background worker in a TypeScript monorepo so scheduled tasks run independently of web requests.",
+      },
+      {
+        title: "Asynchronous job processing",
+        body: "Redis and BullMQ queue background tasks, schedule daily job imports, and retry failed syncs.",
+      },
+      {
+        title: "AI integration",
+        body: "I integrated the Gemini API with structured outputs for resume feedback, usage limits to control demand, and caching to avoid repeat requests.",
+      },
+      {
+        title: "Relational data and file storage",
+        body: "I modeled users, jobs, applications, and resume versions in PostgreSQL with Prisma ORM. Private PDFs live in S3-compatible storage.",
+      },
+      {
+        title: "Automated testing and CI",
+        body: "I set up continuous integration with GitHub Actions. The Vitest suite has 227 passing unit tests, and Playwright covers end-to-end workflows.",
+      },
+      {
+        title: "Deployment",
+        body: "I containerized the web and worker services with Docker and prepared Railway deployment configurations.",
+      },
+    ],
+    reflectionLabel: "The Problem",
+    reflectionLead:
+      "When applying in both the US and Taiwan, students need to keep track of which resume they sent, in which language, and when to follow up.",
+    reflectionSupporting:
+      "Applynora lets students compare their resume with a posting, save a tailored version in either language, and track the application without switching between career sites, documents, and spreadsheets.",
+    reflectionTags: [],
+    actionButtons: [
+      {
+        label: "GitHub (access required)",
+        href: "https://github.com/911219fufu-tech/Applynora",
+        variant: "primary",
+      },
+    ],
+  },
+  {
+    slug: "pikobento",
+    title: "PikoBento",
+    subtitle: "Privacy-First Digital Toolbox & Workflow Automation Platform",
+    discipline: "Fullstack + Frontend",
+    track: "Workflow Automation",
+    cardMeta: "Live — Public Beta",
+    contextLabel: "Live — Public Beta",
+    cardImage: pikoBentoLogo,
+    cardImageVariant: "logo",
+    cardImageBackground: "#ffffff",
+    image: pikoBentoHome,
+    imageVariant: "contain",
+    imageAlt: "PikoBento homepage with tool search, file selection, and a Smart Bento workflow prompt.",
+    imageCaption: "Find a tool, drop in a file, or describe a workflow in everyday language.",
+    shortDescription:
+      "A privacy-first productivity platform featuring 114 browser-based tools, natural-language workflow automation, and professional workspaces for document processing, image editing, and everyday business tasks.",
+    metaDescription:
+      "Explore PikoBento, a public beta with 114 browser-based tools, local workflow automation, and a private feedback API.",
+    detailDescription: "Privacy-First Digital Toolbox & Workflow Automation Platform",
+    overviewLabel: "Project Overview",
+    overviewStatement:
+      "PikoBento is a privacy-first productivity platform that brings 114 tools across 13 categories into a unified browser-based workspace.",
+    overviewSupporting:
+      "It enables users to process PDFs, edit images, extract text, convert documents, perform calculations, and automate repetitive tasks without creating an account or uploading files to a processing server.",
+    overviewDetails: [
+      "The platform features Smart Bento, a multilingual natural-language workflow builder that translates user requests into customizable automation pipelines. Dedicated professional workspaces also support real estate agents, online sellers, and freelancers with industry-specific productivity tools.",
+      "PikoBento supports English, Traditional Chinese, and Simplified Chinese and is currently available as a public beta.",
+    ],
+    solutions: [
+      {
+        title: "Keeping private documents on the device",
+        body: "Combining contracts and numbering pages can involve uploading the same documents to multiple sites. I built a browser-based pipeline that passes each result directly to the next step.",
+      },
+      {
+        title: "Reusing a sequence of tasks",
+        body: "A new batch of listing photos needs the same edits as the last one. Agents can save the steps once, then resize, watermark, and package the next batch in one run.",
+      },
+    ],
+    solutionPreview: {
+      image: pikoBentoSmart,
+      alt: "Smart Bento translates “Merge PDFs, add page numbers” into two steps with a PDF output.",
+      caption: "Smart Bento uses local rules to turn a request into steps the user can review before choosing files.",
+    },
+    features: [
+      "Describe a task in any supported language, then drag and drop steps in the workflow editor.",
+      "Save a reusable workflow and run it on a batch of files with One-Click Bento.",
+      "Edit PDFs and images, convert documents, and extract text with optical character recognition (OCR).",
+      "Generate business documents, manage clients, track quotes, and review income reports in professional workspaces.",
+      "Find tools with typo-tolerant search, synonyms, and recommendations by occupation.",
+      "Switch languages, use dark mode, work offline with cached tools, and rate tools or send beta feedback.",
+    ],
+    featurePreview: {
+      image: pikoBentoWorkspace,
+      alt: "Real Estate Bento with batch photo processing, an optional watermark, and ZIP output.",
+      caption: "Real Estate Bento prepares a batch of listing photos for a single ZIP download.",
+    },
+    implementationLabel: "System Architecture",
+    implementation: [
+      {
+        title: "Shared tool registry",
+        body: "I designed a type-safe registry that drives navigation, search, workflow compatibility, and SEO metadata across all 114 tools.",
+      },
+      {
+        title: "Local workflow engine",
+        body: "A multilingual, rule-based parser maps requests to editable steps. It validates inputs and checks that each tool can consume the previous step’s output.",
+      },
+      {
+        title: "Browser processing and storage",
+        body: "Web Workers and WebAssembly keep intensive tasks off the main thread. Zustand manages interface state, while IndexedDB and localStorage persist data on the device.",
+      },
+      {
+        title: "Feedback API",
+        body: "Next.js Route Handlers validate feedback with Zod and save it to private Vercel Blob storage. File processing stays separate from this API.",
+      },
+    ],
+    implementationPreview: {
+      image: pikoBentoEditor,
+      alt: "Workflow editor showing compatible PDF tools, a merge step, and page numbering settings.",
+      caption: "The editor shows compatible tools and lets users adjust individual steps before running a workflow.",
+    },
+    technicalHighlights: [
+      {
+        title: "On-demand document processing",
+        body: "I load PDF.js, pdf-lib, and Tesseract.js on demand for PDF rendering, editing, and OCR. Service Workers selectively cache resources for offline use.",
+      },
+      {
+        title: "Multilingual delivery",
+        body: "I generated 552 static content pages with localized metadata and 540 sitemap entries across three languages.",
+      },
+      {
+        title: "Opt-in analytics",
+        body: "Anonymous aggregate counts show which tasks users finish and which searches return no results, helping identify gaps in tool discovery.",
+      },
+    ],
+    tech: ["Next.js", "TypeScript", "Web Workers", "WebAssembly", "Vercel Blob"],
+    stackGroups: [
+      { title: "Interface and state", tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zustand"] },
+      { title: "Browser processing", tools: ["Web Workers", "WebAssembly", "IndexedDB", "Service Workers", "Tesseract.js", "PDF.js", "pdf-lib"] },
+      { title: "API and analytics", tools: ["Zod", "Vercel Blob", "Vercel Web Analytics"] },
+      { title: "Testing and delivery", tools: ["Vitest", "Playwright", "GitHub Actions", "Vercel"] },
+    ],
+    reflectionLabel: "Testing & Deployment",
+    reflectionLead:
+      "I automated 372 unit tests and 186 browser tests with Vitest, Playwright, and GitHub Actions.",
+    reflectionSupporting:
+      "The browser suite includes 148 end-to-end tests in Chrome and 38 cross-browser release tests. Vercel deploys the production site through its GitHub integration.",
+    reflectionTags: [],
+    actionButtons: [
+      { label: "Live Demo", href: "https://pikobento.vercel.app/", variant: "primary" },
+      { label: "GitHub (access required)", href: "https://github.com/911219fufu-tech/PikoBento", variant: "secondary" },
+    ],
+  },
+  {
     slug: "mailnora",
     title: "Mailnora",
     subtitle: "Intelligent Email Management & Inbox Automation Platform",
@@ -330,169 +522,6 @@ export const projects = [
         href: "https://github.com/911219fufu-tech/Mailnora",
         variant: "secondary",
       },
-    ],
-  },
-  {
-    slug: "applynora",
-    title: "Applynora",
-    subtitle: "AI-Powered Job Search & Application Management Platform",
-    discipline: "Fullstack",
-    track: "Full-Stack Web Application",
-    cardMeta: "In Development — Deployment in Progress",
-    contextLabel: "In Development — Deployment in Progress",
-    cardImage: applynoraLogo,
-    cardImageVariant: "logo",
-    cardImageBackground: "#ffffff",
-    image: applynoraHome,
-    imageVariant: "contain",
-    imageAlt: "Applynora landing page with the headline Your next chapter, in focus.",
-    imageCaption: "Landing page — current development preview.",
-    shortDescription:
-      "An AI-powered job search platform for CS students featuring automated job aggregation, intelligent resume matching, bilingual resume tailoring, and application tracking.",
-    detailDescription: "AI-Powered Job Search & Application Management Platform",
-    overviewStatement:
-      "Applynora is a full-stack job search platform designed for computer science students seeking internships and new graduate opportunities.",
-    overviewSupporting:
-      "It brings job discovery, AI-powered resume matching, resume tailoring, and application tracking into one centralized workspace. The platform supports English and Traditional Chinese, helping students manage their job search more efficiently across the US and Taiwan.",
-    tech: ["Next.js", "TypeScript", "PostgreSQL", "Redis", "BullMQ", "Google Gemini API"],
-    tools: [
-      "Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Redis", "BullMQ",
-      "Google Gemini API", "Better Auth", "S3-compatible Storage", "Docker",
-      "GitHub Actions", "Vitest", "Playwright",
-    ],
-    features: [
-      "Search jobs automatically collected from 10 company career boards through Greenhouse, Lever, and Ashby.",
-      "Compare a resume with a job description and get personalized suggestions from Google Gemini.",
-      "Extract text from a PDF resume, edit it in English or Traditional Chinese, manage versions, and export a tailored PDF.",
-      "Track applications, interviews, and offers on an interactive Kanban board.",
-      "Stay on top of follow-ups with automated reminders, notifications, and email digests.",
-      "Sign in with Google OAuth and keep resumes private with owner-only access.",
-    ],
-    implementationLabel: "Technical Highlights",
-    implementation: [
-      {
-        title: "Web and worker services",
-        body: "I separated the Next.js web app and background worker in a TypeScript monorepo so scheduled tasks run independently of web requests.",
-      },
-      {
-        title: "Asynchronous job processing",
-        body: "Redis and BullMQ queue background tasks, schedule daily job imports, and retry failed syncs.",
-      },
-      {
-        title: "AI integration",
-        body: "I integrated the Gemini API with structured outputs for resume feedback, usage limits to control demand, and caching to avoid repeat requests.",
-      },
-      {
-        title: "Relational data and file storage",
-        body: "I modeled users, jobs, applications, and resume versions in PostgreSQL with Prisma ORM. Private PDFs live in S3-compatible storage.",
-      },
-      {
-        title: "Automated testing and CI",
-        body: "I set up continuous integration with GitHub Actions. The Vitest suite has 227 passing unit tests, and Playwright covers end-to-end workflows.",
-      },
-      {
-        title: "Deployment",
-        body: "I containerized the web and worker services with Docker and prepared Railway deployment configurations.",
-      },
-    ],
-    reflectionLabel: "The Problem",
-    reflectionLead:
-      "When applying in both the US and Taiwan, students need to keep track of which resume they sent, in which language, and when to follow up.",
-    reflectionSupporting:
-      "Applynora lets students compare their resume with a posting, save a tailored version in either language, and track the application without switching between career sites, documents, and spreadsheets.",
-    reflectionTags: [],
-    actionButtons: [
-      {
-        label: "GitHub (access required)",
-        href: "https://github.com/911219fufu-tech/Applynora",
-        variant: "primary",
-      },
-    ],
-  },
-  {
-    slug: "pikobento",
-    title: "PikoBento",
-    subtitle: "Privacy-First, All-in-One Digital Toolbox",
-    discipline: "Frontend",
-    track: "Client-Side Processing",
-    cardMeta: "Live — Actively Maintained",
-    contextLabel: "Live — Actively Maintained",
-    cardImage: pikoBentoLogo,
-    cardImageVariant: "logo",
-    cardImageBackground: "#ffffff",
-    image: pikoBentoHome,
-    imageVariant: "contain",
-    imageAlt: "PikoBento homepage with tool search, a file drop zone, and tool categories.",
-    imageCaption: "Search by task or drop a file to find compatible tools.",
-    featurePreview: {
-      image: pikoBentoContrast,
-      alt: "Color Contrast Checker showing an 8.1 to 1 contrast ratio for dark purple text on lavender.",
-      caption: "The contrast checker previews the selected colors and checks WCAG AA and AAA criteria for two text sizes.",
-    },
-    shortDescription:
-      "A privacy-first digital toolbox featuring 81 browser-based tools for PDF editing, image processing, OCR, and file conversion, powered by Web Workers and WebAssembly for secure, client-side processing.",
-    metaDescription:
-      "How I built PikoBento, a collection of 81 browser-based tools that process files locally with Web Workers and WebAssembly.",
-    detailDescription: "Privacy-First, All-in-One Digital Toolbox",
-    overviewStatement:
-      "PikoBento is a privacy-first digital toolbox that brings 81 tools across 11 categories into a single web application. It simplifies everyday digital tasks, including PDF editing, image processing, optical character recognition (OCR), document conversion, and developer utilities.",
-    overviewSupporting:
-      "Designed to eliminate the need for multiple third-party websites, PikoBento processes files directly in the browser without requiring account registration or server-side file uploads. The platform supports English, Traditional Chinese, and Simplified Chinese, providing an accessible and seamless experience across desktop and mobile devices.",
-    tech: ["Next.js", "TypeScript", "Web Workers", "WebAssembly", "Tesseract.js"],
-    tools: [
-      "Next.js", "React", "TypeScript", "Tailwind CSS", "Web Workers", "WebAssembly",
-      "Tesseract.js", "PDF.js", "pdf-lib", "Fuse.js", "Zustand", "IndexedDB",
-      "Vitest", "Playwright", "GitHub Actions", "Vercel",
-    ],
-    features: [
-      "Browse 81 tools across 11 categories or describe a task in everyday language. Search recognizes synonyms and tolerates typos in all three languages.",
-      "Drag and drop files to see recommended tools for each file type.",
-      "Merge, compress, split, encrypt, or watermark PDFs and rearrange individual pages.",
-      "Compress and resize images, convert formats, and remove white backgrounds.",
-      "Extract English, Traditional Chinese, and Simplified Chinese text from images with in-browser OCR.",
-      "Send a result directly to another compatible tool without downloading and reopening the file.",
-      "Return to favorite tools and recent activity with preferences saved on the device.",
-      "Use keyboard navigation and dark mode in layouts that adapt to desktop and mobile screens.",
-    ],
-    implementationLabel: "Technical Highlights",
-    implementation: [
-      {
-        title: "Shared tool registry",
-        body: "I centralized metadata, routes, translations, and availability in one registry so navigation and search stay consistent across all 81 tools.",
-      },
-      {
-        title: "Responsive file processing",
-        body: "I moved intensive work off the main thread with Web Workers and used WebAssembly for local computation. The interface stays responsive while files are processed.",
-      },
-      {
-        title: "On-demand OCR and PDF processing",
-        body: "I load Tesseract.js only when needed and cache language models locally for repeat use. I use pdf-lib to edit PDFs and PDF.js to render page previews.",
-      },
-      {
-        title: "Private file transfers",
-        body: "I pass files between compatible tools in memory so intermediate results stay in the browser throughout a multi-step task.",
-      },
-      {
-        title: "Multilingual search",
-        body: "I combined Fuse.js fuzzy matching with keyword aliases and intent-based search to interpret requests locally without external AI APIs.",
-      },
-      {
-        title: "Search visibility and deployment",
-        body: "I statically generated tool pages with localized metadata, structured data, canonical URLs, and multilingual sitemaps. I deployed the app on Vercel with security headers and web analytics.",
-      },
-      {
-        title: "Automated testing",
-        body: "GitHub Actions runs 203 unit tests with Vitest and 63 end-to-end tests with Playwright.",
-      },
-    ],
-    reflectionLabel: "The Problem",
-    reflectionLead:
-      "Even a simple task like resizing and compressing a photo can mean uploading a private file to multiple websites.",
-    reflectionSupporting:
-      "I designed PikoBento so someone can drop in an image, resize it, pass the result to the compressor, and save just the final file. The original and intermediate files stay on the device.",
-    reflectionTags: [],
-    actionButtons: [
-      { label: "Live Demo", href: "https://pikobento.vercel.app/", variant: "primary" },
     ],
   },
   {

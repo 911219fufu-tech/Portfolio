@@ -1,12 +1,14 @@
 import { motion } from "framer-motion";
+import { forwardRef } from "react";
 import { Link } from "react-router-dom";
 import ProjectVisual from "./ProjectVisual";
 
-export default function ProjectCard({ project }) {
+const ProjectCard = forwardRef(function ProjectCard({ project }, ref) {
   const cardMeta = project.timeline ?? project.cardMeta ?? "Case Study";
 
   return (
     <motion.div
+      ref={ref}
       layout
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
@@ -65,4 +67,6 @@ export default function ProjectCard({ project }) {
       </Link>
     </motion.div>
   );
-}
+});
+
+export default ProjectCard;

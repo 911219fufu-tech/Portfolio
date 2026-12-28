@@ -12,6 +12,43 @@ function SectionLabel({ children }) {
   );
 }
 
+function ProjectPreview({ preview }) {
+  return (
+    <figure>
+      <ProjectVisual
+        image={preview.image}
+        imageAlt={preview.alt}
+        imageVariant="contain"
+        className="shadow-[0_18px_50px_rgba(46,46,46,0.08)]"
+        showOverlay={false}
+      />
+      <figcaption className="mt-3 text-sm leading-6 text-stone-500">
+        {preview.caption}
+      </figcaption>
+    </figure>
+  );
+}
+
+function ProjectPoints({ items }) {
+  return (
+    <div className="mt-6 space-y-5">
+      {items.map((item, index) => (
+        <div
+          key={item.title}
+          className={index > 0 ? "border-t border-stone-200/70 pt-5" : ""}
+        >
+          <h2 className="text-base font-semibold text-charcoal sm:text-lg">
+            {item.title}
+          </h2>
+          <p className="mt-3 text-sm leading-7 text-stone-600 sm:text-base sm:leading-8">
+            {item.body}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function ProjectDetailPage() {
   const { id } = useParams();
   const project = projects.find((entry) => entry.slug === id);
@@ -209,8 +246,25 @@ export default function ProjectDetailPage() {
               <p className="mt-6 text-base leading-8 text-stone-600">
                 {overviewSupporting}
               </p>
+              {project.overviewDetails?.map((paragraph) => (
+                <p key={paragraph} className="mt-6 text-base leading-8 text-stone-600">
+                  {paragraph}
+                </p>
+              ))}
             </div>
           </section>
+
+          {project.solutions && (
+            <section className="border-t border-stone-200/70 pt-16 sm:pt-20">
+              <div className="section-card grid items-center gap-8 p-8 sm:p-10 lg:grid-cols-2">
+                <div>
+                  <SectionLabel>Problems &amp; Solutions</SectionLabel>
+                  <ProjectPoints items={project.solutions} />
+                </div>
+                {project.solutionPreview && <ProjectPreview preview={project.solutionPreview} />}
+              </div>
+            </section>
+          )}
 
           <section className="border-t border-stone-200/70 pt-16 sm:pt-20">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
@@ -229,42 +283,50 @@ export default function ProjectDetailPage() {
                     </li>
                   ))}
                 </ul>
-                {project.featurePreview ? (
-                  <figure className="mt-8">
-                    <ProjectVisual
-                      image={project.featurePreview.image}
-                      imageAlt={project.featurePreview.alt}
-                      imageVariant="contain"
-                      className="shadow-[0_18px_50px_rgba(46,46,46,0.08)]"
-                      showOverlay={false}
-                    />
-                    <figcaption className="mt-3 text-sm leading-6 text-stone-500">
-                      {project.featurePreview.caption}
-                    </figcaption>
-                  </figure>
-                ) : null}
+                {project.featurePreview && (
+                  <div className="mt-8">
+                    <ProjectPreview preview={project.featurePreview} />
+                  </div>
+                )}
               </div>
 
               <div className="section-card p-8 sm:p-10">
                 <SectionLabel>{project.implementationLabel ?? "Technical Implementation"}</SectionLabel>
-                <div className="mt-6 space-y-5">
-                  {project.implementation.map((item, index) => (
-                    <div
-                      key={item.title}
-                      className={index > 0 ? "border-t border-stone-200/70 pt-5" : ""}
-                    >
+                <ProjectPoints items={project.implementation} />
+                {project.implementationPreview && (
+                  <div className="mt-8">
+                    <ProjectPreview preview={project.implementationPreview} />
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
+
+          {project.technicalHighlights && project.stackGroups && (
+            <section className="border-t border-stone-200/70 pt-16 sm:pt-20">
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+                <div className="section-card p-8 sm:p-10">
+                  <SectionLabel>Technical Highlights</SectionLabel>
+                  <ProjectPoints items={project.technicalHighlights} />
+                </div>
+                <div className="section-card p-8 sm:p-10">
+                  <SectionLabel>Tech Stack</SectionLabel>
+                  {project.stackGroups.map((group) => (
+                    <div key={group.title} className="mt-6">
                       <h2 className="text-base font-semibold text-charcoal sm:text-lg">
-                        {item.title}
+                        {group.title}
                       </h2>
-                      <p className="mt-3 text-sm leading-7 text-stone-600 sm:text-base sm:leading-8">
-                        {item.body}
-                      </p>
+                      <div className="mt-3 flex flex-wrap gap-2.5">
+                        {group.tools.map((tool) => (
+                          <span key={tool} className="tag-pill">{tool}</span>
+                        ))}
+                      </div>
                     </div>
                   ))}
                 </div>
               </div>
-            </div>
-          </section>
+            </section>
+          )}
 
           <section className="border-t border-stone-200/70 pt-16 sm:pt-20">
             <div className="section-card overflow-hidden p-8 sm:p-10">
